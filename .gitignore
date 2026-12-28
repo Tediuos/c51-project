@@ -1,0 +1,26 @@
+# Private
+CLAUDE.md
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Checkpoints
+checkpoints/
+*.params.pkl
+*.ckpt
+*.pt
+*.pth
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*credentials*.json
+*token*.json
+kaggle.json
