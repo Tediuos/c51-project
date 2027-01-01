@@ -201,3 +201,14 @@ def _randomness():
 
 SUITES["randomness"] = dict(runs=_randomness, games=TWO_GAMES, frames=3_000_000,
                             seeds=[0, 1, 2, 3, 4], figure="ours")
+
+
+def _atoms():
+    same_opt = dict(lr=2.5e-4, adam_eps=3.125e-4)
+    return [(f"{l}_b201_p{p}", dict(loss=l, num_bins=201, sigma_abs=0.75 * 40 / 51,
+                                    sticky_prob=p, **same_opt, **V30))
+            for l in ("c51", "hl_gauss") for p in (0.0, 0.25)]
+
+
+SUITES["atoms"] = dict(runs=_atoms, games=["space_invaders"], frames=3_000_000,
+                       seeds=[0, 1, 2, 3, 4], figure="ours")
